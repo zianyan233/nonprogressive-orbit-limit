@@ -1,0 +1,30 @@
+{
+  "title": "A non-progressive arithmetic orbit limit in the binary shift",
+  "description": "Must an arithmetic orbit average of a generic point have a progressive limit? No. On the two-sided binary shift, sampling at n can be generic while the coordinates at 2n and 3n converge to different fixed points. For a sequence of displaced intervals the full four-coordinate limit then has a positive clopen box with no progressive return. The paper proves this for the full-support fair Bernoulli measure, with a starting point also generic along ordinary prefixes. A second counterexample for a point mass is formalized in Lean. Problem source: Kra, Moreira, Richter and Robertson, The density finite sums theorem, Inventiones mathematicae 243, 1–31 (2026), §4.1, p. 11: the unnumbered question immediately after (4.1). The source journal is not the publication venue of this preprint. AI systems assisted substantially with the construction, mathematical writing, formalization, finite tests and review. This independent preprint has not been peer reviewed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "mit",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "keywords": [
+    "ergodic theory",
+    "progressive measures",
+    "Følner sequences",
+    "Bernoulli shift",
+    "arithmetic orbit averages",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s00222-025-01371-8",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "gate_laws": {
+    "original": {
+      "B": "1/2",
+      "intersection": "0",
+      "preimage_C": "0"
+    },
+    "pairwise_disjoint": {
+      "B": "1/2",
+      "intersection": "0",
+      "preimage_C": "0"
+    }
+  },
+  "receipts": {
+    "checks.py": {
+      "optimization_rejected": {
+        "-O": {
+          "exit": 1,
+          "stdout_bytes": 0
+        },
+        "-OO": {
+          "exit": 1,
+          "stdout_bytes": 0
+        },
+        "PYTHONOPTIMIZE=1": {
+          "exit": 1,
+          "stdout_bytes": 0
+        }
+      },
+      "regular_exit": 0,
+      "stdout_sha256": "254bb1e82eb68af18010eea8efcaa2980d163a24dbcae730bf7fa4e6e63989b3"
+    },
+    "witness.py": {
+      "optimization_rejected": {
+        "-O": {
+          "exit": 1,
+          "stdout_bytes": 0
+        },
+        "-OO": {
+          "exit": 1,
+          "stdout_bytes": 0
+        },
+        "PYTHONOPTIMIZE=1": {
+          "exit": 1,
+          "stdout_bytes": 0
+        }
+      },
+      "regular_exit": 0,
+      "stdout_sha256": "ba3ac448e8e70303441de86962aad72e6f8b8ab2abd15febd793f790b7b02587"
+    }
+  },
+  "status": "PASS"
+}

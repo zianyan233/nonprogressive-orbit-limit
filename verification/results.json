@@ -1,0 +1,29 @@
+{
+  "geometry": {
+    "simple_stages": 400
+  },
+  "joint": {
+    "complete_word_cylinder_counts": 3886,
+    "edited_sites_reserved": 31536,
+    "four_coordinate_offset_comparisons": 256668,
+    "interior_offsets": 125,
+    "staged_joint_centers": 2628
+  },
+  "returns": {
+    "original": {
+      "B": "1/2",
+      "fair_bit_assignments": 52,
+      "intersection": "0",
+      "preimage_C": "0",
+      "shift_window_trials": 14
+    },
+    "pairwise_disjoint": {
+      "B": "1/2",
+      "fair_bit_assignments": 368,
+      "intersection": "0",
+      "preimage_C": "0",
+      "shift_window_trials": 28
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,101 @@
+{
+  "Core": {
+    "sha256": "67ebeca15dffd0bcf56748b30d7b0907abb427d261c176e3a316fcf24071958f",
+    "projectImports": [],
+    "externalImports": [
+      "Mathlib.Order.Interval.Finset.Nat",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Topology.Clopen",
+      "Mathlib.Topology.Constructions",
+      "Mathlib.Topology.Order",
+      "Mathlib.MeasureTheory.Measure.Map",
+      "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+      "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "probes": [
+      "KMRR41.folner",
+      "KMRR41.transport",
+      "KMRR41.exact_count",
+      "KMRR41.raw_counterexample_core"
+    ]
+  },
+  "ClosedWindows": {
+    "sha256": "5e41a08dcdf9d2a8e2cb4e1d3068b993d25d8250ddd0517156ade52e5bbcfd2f",
+    "projectImports": [],
+    "externalImports": [
+      "Mathlib.Data.Int.Interval",
+      "Mathlib.Topology.Clopen",
+      "Mathlib.Topology.Constructions",
+      "Mathlib.Topology.Instances.ENNReal.Lemmas",
+      "Mathlib.Topology.Order.LiminfLimsup",
+      "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+      "Mathlib.MeasureTheory.Measure.Dirac"
+    ],
+    "probes": [
+      "KMRR41.Windows.empirical_probability",
+      "KMRR41.Windows.closed_of_windows"
+    ]
+  },
+  "EmpiricalOrbit": {
+    "sha256": "2278566e96d50c2e7bf115b7eeeaf33cdbd1e8774844ba26aee7cf8f1555c585",
+    "projectImports": [
+      "Core",
+      "ClosedWindows"
+    ],
+    "externalImports": [
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Topology.Homeomorph.Defs"
+    ],
+    "probes": [
+      "KMRR41.samples_eval",
+      "KMRR41.raw_closed_counterexample"
+    ]
+  },
+  "DirectBC": {
+    "sha256": "3abfb3ad187a898c3ac67671c08f9014373d882ab04c15ada2b4a8846bd61694",
+    "projectImports": [
+      "EmpiricalOrbit"
+    ],
+    "externalImports": [
+      "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "probes": [
+      "KMRR41.Direct.integral_positive",
+      "KMRR41.Direct.tests_of_closed",
+      "KMRR41.Direct.raw_integral_counterexample"
+    ]
+  },
+  "DirectTopology": {
+    "sha256": "ac21118f3e32f987140d0262dd23f8a0f97d02ab202ccd48e462317fe9e1d844",
+    "projectImports": [
+      "DirectBC"
+    ],
+    "externalImports": [],
+    "probes": [
+      "KMRR41.Direct.weak_iff",
+      "KMRR41.Direct.raw_initial_counterexample"
+    ]
+  },
+  "FixedDirac": {
+    "sha256": "db3a572f874dad2499a930c6cedc4a9437d1ce2f808cc6f4a4f6ed2e79b19553",
+    "projectImports": [
+      "DirectTopology"
+    ],
+    "externalImports": [
+      "Mathlib.Topology.Metrizable.CompletelyMetrizable",
+      "Mathlib.Topology.Compactness.Compact",
+      "Mathlib.Dynamics.Ergodic.MeasurePreserving",
+      "Mathlib.MeasureTheory.Measure.Dirac"
+    ],
+    "probes": [
+      "KMRR41.FixedDirac.independent_square",
+      "KMRR41.FixedDirac.forward_full",
+      "KMRR41.FixedDirac.outside",
+      "KMRR41.FixedDirac.limit_dirac",
+      "KMRR41.FixedDirac.explicit_k_three"
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in,top=0.84in,bottom=0.89in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A non-progressive arithmetic orbit limit in the binary shift},
+  pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newif\ifcoverage
+\coveragetrue % Change to \coveragefalse for the proof without the technical appendix.
+\title{A non-progressive arithmetic orbit limit\\in the binary shift}
+\author{Yuanhongde Wang}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer negatively the unnumbered question after (4.1) in Kra, Moreira,
+Richter and Robertson's \emph{The density finite sums theorem}.
+On the two-sided fair Bernoulli shift, a generic point and a sequence
+of intervals give a four-coordinate limit with a clopen box of mass
+$1/2$ and no progressive return. The obstruction is that sampling at
+$n$ can be generic while sampling at $2n$ and $3n$ on the same intervals
+sees two different fixed points. A second example with an invariant
+point mass is formalized in Lean. The full-support example is proved
+on paper.
+\end{abstract}
+
+\paragraph{The question.}
+Let $T$ be a homeomorphism of a compact metric space $X$ preserving a
+Borel probability $\mu$ for which $T$ is ergodic. A sequence $\Phi=(\Phi_N)$ of nonempty finite
+subsets of the positive integers is F{\o}lner if
+$|(\Phi_N+1)\cap\Phi_N|/|\Phi_N|\to1$. Write $a\in\operatorname{gen}(\mu,\Phi)$
+when the empirical laws of $T^na$ along $\Phi_N$ converge weakly to $\mu$.
+For such a point consider the candidate in \cite[\S4.1, p.~11]{KMRR}:
+\begin{equation}\label{eq:raw}
+  \sigma=\lim_{N\to\infty}\frac{1}{|\Phi_N|}
+    \sum_{n\in\Phi_N}\delta_{(a,T^na,\ldots,T^{kn}a)}.
+  \tag{KMRR 4.1}
+\end{equation}
+Whenever this limit exists, must it be progressive? This asks about the
+specified empirical law, not about the existence of some other
+progressive measure in Theorem~3.3 of~\cite{KMRR}.
+
+Here is the precise test \cite[Definition~3.1]{KMRR}. Given open
+$U_1,\ldots,U_k\subseteq X$, let $B=X\times U_1\times\cdots\times U_k$
+and $C=U_1\times\cdots\times U_k\times X$. With $T_\Delta$ acting as $T$
+on every coordinate, progressiveness means that
+\begin{equation}\label{eq:test}
+  \sigma(B)>0 \quad\Longrightarrow\quad
+  \sigma\bigl(B\cap T_\Delta^{-r}C\bigr)>0
+  \quad\text{for infinitely many positive integers }r.
+\end{equation}
+Numbering from zero, the conditions $U_1,\ldots,U_k$ are placed on
+coordinates $1,\ldots,k$ in $B$ and on $0,\ldots,k-1$ in $C$.
+
+\begin{theorem}[Full support]\label{thm:fair}
+Let $X=\{0,1\}^{\Z}$, $(Tx)(s)=x(s+1)$, and let $\mu$ be the fair
+Bernoulli probability. For $\Phi_N=[10^N,10^N+N)\cap\Z$, $N\ge1$, there is an
+$a\in\operatorname{gen}(\mu,\Phi)$ for which \eqref{eq:raw} exists at
+$k=3$ and equals
+\[
+  \delta_a\otimes\mu\otimes\delta_z\otimes\delta_o,
+  \qquad z=0^{\Z},\quad o=1^{\Z}.
+\]
+There is a clopen box of mass $1/2$ with no return in \eqref{eq:test}.
+The point $a$ is also $\mu$-generic along all ordinary prefixes.
+\end{theorem}
+
+\begin{proof}
+The product topology makes $X$ compact metrizable and $T$ a
+homeomorphism. The invariant law $\mu$ has full support: a consistent
+specification of $s$ bits has probability $2^{-s}$. Two cylinder events
+are independent after any sufficiently large shift, since the inspected
+sites are disjoint. Approximation in measure by finite-coordinate events
+therefore gives strong mixing, in particular weak mixing and ergodicity.
+
+\smallskip\noindent\emph{A generic source.}
+For $q\ge1$, concatenate all binary words of length $q$ in lexicographic
+order to form $W_q$. Take $b$ equal to $W_1^1W_2^2W_3^3\cdots$ from
+site zero onwards, with zeros on negative sites; exponents denote
+repetition. For a cylinder on $[-d,d]$ and $q>2d$, each offset from
+$d$ to $q-1-d$ within the words has exactly the prescribed Bernoulli
+frequency across the $2^q$ words. Thus the error on a whole copy of
+$W_q$ is at most $2d/q$, irrespective of adjacent letters. A prefix
+ending in stage $q$ leaves at most $q2^q$ letters in an unfinished copy,
+negligible compared with the preceding stage of length
+$(q-1)^2 2^{q-1}$. Discarding finitely many early stages proves
+genericity of $b$ along all prefixes.
+
+\smallskip\noindent\emph{One point, three blocks.}
+Write $H=10^N$ at stage $N\ge1$ and use integer intervals throughout.
+The overlap ratio of $\Phi_N$ is $1-1/N$. Reserve the padded blocks
+\[
+   D_{j,N}=[jH-N,\,jH+jN+N),\qquad 1\le j\le3 .
+\]
+Their lengths are $3N,4N,5N$. The smaller gap within the stage is
+$H-4N>0$, and $3H+4N<10H-(N+1)$ separates successive stages.
+Define one point $a$, leaving $b$ unchanged off these blocks, by
+\[
+  a(t)=
+  \begin{cases}
+     b(t-H),&t\in D_{1,N},\\
+     0,&t\in D_{2,N},\\
+     1,&t\in D_{3,N}.
+  \end{cases}
+\]
+Through stage $N$ at most $6N(N+1)$ sites are edited, and the first edit
+of that stage is no earlier than $10^N-N$. Hence the edited set has
+natural density zero. For each radius $d$ the affected centers lie in
+$2d+1$ translates of that set. Thus $a$ remains generic along ordinary
+prefixes, and its forward orbit is dense.
+
+\smallskip\noindent\emph{The joint limit.}
+For $n=H+i$, $0\le i<N$, and $|s|\le d\le N$,
+\[
+  jH-N\le jn+s\le jH+j(N-1)+N<jH+jN+N .
+\]
+Consequently $(a,T^na,T^{2n}a,T^{3n}a)$ agrees on the whole window
+$[-d,d]$ in all four coordinates with $(a,T^i b,z,o)$. No boundary
+indices are lost. For a product cylinder $A_0\times A_1\times A_2\times A_3$
+of that radius the empirical mass is exactly
+\[
+  \ind_{A_0}(a)\ind_{A_2}(z)\ind_{A_3}(o)
+       \frac1N\sum_{i=0}^{N-1}\ind_{A_1}(T^i b).
+\]
+The zeroth coordinate is the final point $a$ throughout. Genericity of
+$b$ gives the stated limit on cylinders. By uniform continuity, functions
+constant on sufficiently fine finite-window partitions uniformly
+approximate continuous functions. This proves weak convergence of the
+full sequence and, by projection onto coordinate one,
+$a\in\operatorname{gen}(\mu,\Phi)$.
+
+\smallskip\noindent\emph{The failed return.}
+Write $[v]$ for the cylinder with word $v$ starting at zero.
+Take $U_1=U_2=[0]$ and $U_3=[1]$.
+Then $\sigma(B)=1/2$. Membership in
+$T_\Delta^{-r}C$ requires $T^r x_2\in[1]$. But $x_2=z$ almost surely and
+$T^rz=z\notin[1]$ for every $r$. Thus every intersection in
+\eqref{eq:test} has measure zero.
+
+One can even use pairwise disjoint clopen sets: take
+$U_1=[01]\cup[10]$, $U_2=[00]$ and $U_3=[11]$.
+Again $z\in U_2$, $o\in U_3$ and $\sigma(B)=\mu(U_1)=1/2$,
+while $T^rz=z\notin U_3$ for every $r$.
+\end{proof}
+
+\begin{proposition}[Point mass]\label{prop:point}
+With the same shift and the same intervals, put $\mu_0=\delta_z$.
+There exists $a_0\in\operatorname{gen}(\mu_0,\Phi)$ for which the
+limit in \eqref{eq:raw} at $k=3$ is $\sigma_0=\delta_{(a_0,z,z,o)}$.
+It is not progressive. The system is strongly mixing but $\mu_0$
+does not have full support.
+\end{proposition}
+
+\begin{proof}
+The shift fixes $z$, so $\mu_0$ is invariant. Every Borel set has
+measure zero or one. For all Borel $U,V$ and $r\ge0$ we have
+\[
+   \mu_0(U\cap T^{-r}V)=\ind_U(z)\ind_V(z)=\mu_0(U)\mu_0(V).
+\]
+In particular the system is strongly mixing. The independent square
+is concentrated on the fixed pair $(z,z)$, so it too is ergodic.
+
+Use the same editing rule, now with the constant source $b=z$,
+and call the resulting point $a_0$. The window identity in the proof
+of Theorem~\ref{thm:fair} gives the limit $\sigma_0$ directly: on any
+fixed window, every sampled tuple eventually agrees with $(a_0,z,z,o)$.
+Projection gives the required genericity. For the one-bit box used
+above, $\sigma_0(B)=1$ while the joint return mass is zero for every $r$,
+again because the second moving coordinate stays at $z$.
+\end{proof}
+
+\paragraph{Which point must be in the support?}
+For the point-mass example, $T^{10^N}a_0\to z$, so the closure of
+the positive orbit of $a_0$ has full $\mu_0$-measure. Yet $a_0(30)=1$,
+and the cylinder specifying that bit has $\mu_0$-measure zero.
+The definition of genericity in \cite[p.~7]{KMRR} does not require
+$a_0\in\operatorname{supp}\mu_0$. Theorem~\ref{thm:fair} shows that
+even imposing this additional condition would not suffice.
+
+\paragraph{Scope.}
+The joint limits are along the displaced intervals $\Phi_N$, not
+ordinary prefixes. Each whole sequence converges, so passing to a
+subsequence cannot repair it. The product law of
+\cite[Example~4.2]{KMRR} and the lift of \cite[Definition~4.5]{KMRR}
+are different constructions. For example, whenever Lemma~4.6 applies,
+the lift's second moving marginal in the fair case gives $[00]$ mass
+at most $2\mu([00])=1/2$; our raw marginal gives it mass one.
+In the point-mass case the analogous bound on the third marginal
+gives $[1]$ mass at most $3\mu_0([1])=0$ rather than one.
+Neither Theorem~3.3 nor Theorem~4.9 of~\cite{KMRR}, nor the density
+finite sums theorem, is contradicted.
+
+\paragraph{Verification and AI assistance.}
+The six Lean modules verify Proposition~\ref{prop:point} and the
+conditional transfer from a generic source to the weak limit.
+The fair Bernoulli construction, full support, its mixing proof,
+ordinary-prefix genericity and the disjoint alternative gates in
+Theorem~\ref{thm:fair} are not claimed as Lean results. AI
+systems assisted substantially with the construction, proof writing,
+formalization, finite checks and review. AI-assisted checks are not
+independent human peer review.
+
+\begin{thebibliography}{1}
+\bibitem{KMRR}
+B.~Kra, J.~Moreira, F.~K.~Richter and D.~Robertson,
+\emph{The density finite sums theorem},
+Invent. Math. \textbf{243} (2026), 1--31. Published online 24 September 2025.
+\href{https://doi.org/10.1007/s00222-025-01371-8}{doi:10.1007/s00222-025-01371-8}.
+See the \href{https://link.springer.com/content/pdf/10.1007/s00222-025-01371-8.pdf\#page=11}{published text, p.~11},
+or \href{https://arxiv.org/pdf/2504.06424v3\#page=10}{arXiv:2504.06424v3, p.~10}.
+\end{thebibliography}
+
+\ifcoverage
+\clearpage
+\input{coverage}
+\fi
+\end{document}

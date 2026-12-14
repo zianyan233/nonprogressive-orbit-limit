@@ -1,0 +1,69 @@
+\section*{Technical appendix: what the Lean result says}
+
+\noindent
+The endpoint \code{KMRR41.FixedDirac.explicit_k_three} has no source-point
+or probability-law parameters. It concerns the point mass in
+Proposition~\ref{prop:point}, not the full-support law in
+Theorem~\ref{thm:fair}. The following six modules were checked individually
+with Lean~4.33.1. Earlier imports were actual compiled dependencies.
+
+\medskip
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.08}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}
+ @{\hspace{.03\linewidth}}>{\raggedright\arraybackslash}p{.72\linewidth}@{}}
+\toprule
+Module & Meaning of the checked step\\
+\midrule
+\code{Core} & The exact intervals, overlap, separated blocks, transport
+of all four windows, and the one-bit return obstruction.\\
+\addlinespace
+\code{ClosedWindows} & A decreasing sequence of clopen window
+saturations of a closed set yields the upper bound for its mass.\\
+\addlinespace
+\code{EmpiricalOrbit} & Normalized sums of point masses, the actual
+shift homeomorphism, and both closed-set bounds on its iterates.\\
+\addlinespace
+\code{DirectBC} & Passage to positive and signed integrals of bounded
+continuous functions, using a finite slicing argument.\\
+\addlinespace
+\code{DirectTopology} & Convergence in the initial topology of all
+bounded continuous integral evaluations on probability measures.\\
+\addlinespace
+\code{FixedDirac} & A compact completely metrizable Borel shift,
+invariance, mixing, both limits, the box of mass one and all failed returns.\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\paragraph{From windows to weak convergence.}
+For a closed set $F$, let $F_d$ be all points matching a member of
+$F$ on $[-d,d]$. The sets $F_d$ are clopen and decrease to $F$.
+For each fixed $d$, the cylinder limit bounds the upper limit of
+the empirical mass of $F$ by $\sigma(F_d)$. Continuity from above
+gives the bound $\sigma(F)$.
+
+Write $J_\nu(f)=\int f^+\,d\nu$ and $Df=f-h$ with $h>0$.
+If $f\le kh$ for a nonnegative integer $k$, then
+$\limsup_N J_{\nu_N}(Df)\le J_\sigma(f)$ for continuous $f$ and
+probabilities with the closed-set bound. Indeed, the base case is zero.
+For the step, apply the bound to $\{f\ge h\}$ and the induction
+hypothesis to $Df$, using
+\[
+   (Df)^+\le h\ind_{\{f\ge h\}}+(D^2f)^+,\qquad
+   h\ind_{\{f\ge h\}}+(Df)^+\le f^+ .
+\]
+Since $J_\nu(f)\le h+J_\nu(Df)$, letting $h$ decrease to zero gives
+the upper bound on $J$. For $0\le f\le M$, the test $M-f$ gives the
+reverse bound. Subtracting the positive and negative parts gives
+convergence of all real bounded continuous test integrals.
+
+\paragraph{Conventions.}
+Lean stage $n$ is paper stage $n+1$. The code uses the probability
+subtype and signed Lebesgue integrals, not a comparison theorem with
+Mathlib's bundled weak topology or Bochner API. Ergodicity follows
+directly from the zero-one property for all sets, including for the
+independent square. No bundled ergodicity API is required. The
+eighteen recorded axiom queries reported only the three standard axioms
+of Lean: propositional extensionality, classical choice and quotient soundness.

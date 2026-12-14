@@ -1,0 +1,23 @@
+{
+  "geometry": {
+    "centers": 3741,
+    "full_four_word_offsets": 435203,
+    "stages": 86
+  },
+  "returns": {
+    "original": {
+      "B": "1/2",
+      "intersection": "0",
+      "preimage_C": "0"
+    },
+    "pairwise_disjoint": {
+      "B": "1/2",
+      "intersection": "0",
+      "preimage_C": "0"
+    }
+  },
+  "source": {
+    "subset_atoms": 29523,
+    "whole_q_words": 8194
+  }
+}

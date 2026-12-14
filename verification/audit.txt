@@ -1,0 +1,445 @@
+KMRR41.X : Type
+KMRR41.Quad : Type
+KMRR41.start : ℕ → ℕ
+KMRR41.H : ℕ → ℤ
+KMRR41.m : ℕ → ℤ
+KMRR41.phi : ℕ → Finset ℕ
+KMRR41.phi_nonempty : ∀ (N : ℕ), (KMRR41.phi N).Nonempty
+@KMRR41.phi_positive : ∀ {N t : ℕ}, t ∈ KMRR41.phi N → 0 < t
+KMRR41.phi_card : ∀ (N : ℕ), (KMRR41.phi N).card = N + 1
+KMRR41.overlap : ∀ (N : ℕ),
+  Finset.image Nat.succ (KMRR41.phi N) ∩ KMRR41.phi N = Finset.Ico (KMRR41.start N + 1) (KMRR41.start N + (N + 1))
+KMRR41.overlap_card : ∀ (N : ℕ), (Finset.image Nat.succ (KMRR41.phi N) ∩ KMRR41.phi N).card = N
+KMRR41.folner : Filter.Tendsto
+  (fun N => ↑(Finset.image Nat.succ (KMRR41.phi N) ∩ KMRR41.phi N).card / ↑(KMRR41.phi N).card) Filter.atTop (nhds 1)
+KMRR41.m_pos : ∀ (N : ℕ), 0 < KMRR41.m N
+KMRR41.m_succ : ∀ (N : ℕ), KMRR41.m (N + 1) = KMRR41.m N + 1
+KMRR41.H_succ : ∀ (N : ℕ), KMRR41.H (N + 1) = 10 * KMRR41.H N
+KMRR41.H_bound : ∀ (N : ℕ), 10 * KMRR41.m N ≤ KMRR41.H N
+@KMRR41.stage_gap : ∀ {N M : ℕ}, N < M → 3 * KMRR41.H N + 4 * KMRR41.m N < KMRR41.H M - KMRR41.m M
+KMRR41.internal_gaps : ∀ (N : ℕ),
+  KMRR41.H N + 2 * KMRR41.m N < 2 * KMRR41.H N - KMRR41.m N ∧
+    2 * KMRR41.H N + 3 * KMRR41.m N < 3 * KMRR41.H N - KMRR41.m N
+KMRR41.inside : ℕ → ℤ → Prop
+@KMRR41.unique_stage : ∀ {N M : ℕ} {t : ℤ}, KMRR41.inside N t → KMRR41.inside M t → N = M
+KMRR41.place : KMRR41.X → ℕ → ℤ → Bool
+KMRR41.paint : KMRR41.X → ℤ → Bool
+KMRR41.paint_stage : ∀ (b : KMRR41.X) (N : ℕ) (t : ℤ), KMRR41.inside N t → KMRR41.paint b t = KMRR41.place b N t
+KMRR41.copy_one : ∀ (b : KMRR41.X) (N : ℕ) (t : ℤ),
+  KMRR41.H N - KMRR41.m N ≤ t ∧ t < KMRR41.H N + 2 * KMRR41.m N → KMRR41.paint b t = b (t - KMRR41.H N)
+KMRR41.zero_two : ∀ (b : KMRR41.X) (N : ℕ) (t : ℤ),
+  2 * KMRR41.H N - KMRR41.m N ≤ t ∧ t < 2 * KMRR41.H N + 3 * KMRR41.m N → KMRR41.paint b t = false
+KMRR41.one_three : ∀ (b : KMRR41.X) (N : ℕ) (t : ℤ),
+  3 * KMRR41.H N - KMRR41.m N ≤ t ∧ t < 3 * KMRR41.H N + 4 * KMRR41.m N → KMRR41.paint b t = true
+KMRR41.shift : KMRR41.X → ℕ → KMRR41.X
+KMRR41.raw : KMRR41.X → ℕ → KMRR41.Quad
+KMRR41.model : KMRR41.X → KMRR41.X → KMRR41.Quad
+KMRR41.agreeAt : KMRR41.Quad → KMRR41.Quad → ℤ → Prop
+KMRR41.transport : ∀ (b : KMRR41.X) (N i : ℕ),
+  i < N + 1 →
+    ∀ (s : ℤ),
+      -KMRR41.m N ≤ s →
+        s ≤ KMRR41.m N →
+          KMRR41.agreeAt (KMRR41.raw (KMRR41.paint b) (KMRR41.start N + i))
+            (KMRR41.model (KMRR41.paint b) (KMRR41.shift b i)) s
+KMRR41.readsOne : ℕ → Set KMRR41.X → Prop
+KMRR41.readsFour : ℕ → Set KMRR41.Quad → Prop
+@KMRR41.hit : {α : Type} → Set α → α → ℝ
+@KMRR41.freq : {α : Type} → Finset ℕ → (ℕ → α) → Set α → ℝ
+KMRR41.exact_count : ∀ (b : KMRR41.X) (N d : ℕ),
+  d ≤ N + 1 →
+    ∀ (A : Set KMRR41.Quad),
+      KMRR41.readsFour d A →
+        ∑ n ∈ KMRR41.phi N, KMRR41.hit A (KMRR41.raw (KMRR41.paint b) n) =
+          ∑ i ∈ Finset.range (N + 1), KMRR41.hit (KMRR41.model (KMRR41.paint b) ⁻¹' A) (KMRR41.shift b i)
+KMRR41.model_continuous : ∀ (a : KMRR41.X), Continuous (KMRR41.model a)
+KMRR41.model_reads : ∀ (a : KMRR41.X) (d : ℕ) (A : Set KMRR41.Quad),
+  KMRR41.readsFour d A → KMRR41.readsOne d (KMRR41.model a ⁻¹' A)
+KMRR41.law : KMRR41.X → MeasureTheory.Measure KMRR41.X → MeasureTheory.Measure KMRR41.Quad
+KMRR41.law_probability : ∀ (a : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X) [MeasureTheory.IsProbabilityMeasure μ],
+  MeasureTheory.IsProbabilityMeasure (KMRR41.law a μ)
+KMRR41.sourceGeneric : KMRR41.X → MeasureTheory.Measure KMRR41.X → Prop
+KMRR41.phiGeneric : KMRR41.X → MeasureTheory.Measure KMRR41.X → Prop
+KMRR41.jointLimit : KMRR41.X → MeasureTheory.Measure KMRR41.Quad → Prop
+KMRR41.joint_limit : ∀ (b : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X),
+  KMRR41.sourceGeneric b μ → KMRR41.jointLimit (KMRR41.paint b) (KMRR41.law (KMRR41.paint b) μ)
+KMRR41.phi_generic : ∀ (b : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X),
+  KMRR41.sourceGeneric b μ → KMRR41.phiGeneric (KMRR41.paint b) μ
+KMRR41.gate : Bool → Set KMRR41.X
+KMRR41.box : Set KMRR41.X → Set KMRR41.X → Set KMRR41.X → Set KMRR41.Quad
+KMRR41.back : Set KMRR41.X → Set KMRR41.X → Set KMRR41.X → ℕ → Set KMRR41.Quad
+KMRR41.progressive : MeasureTheory.Measure KMRR41.Quad → Prop
+KMRR41.gate_clopen : ∀ (v : Bool), IsClopen (KMRR41.gate v)
+KMRR41.shift_continuous : ∀ (r : ℕ), Continuous fun x => KMRR41.shift x r
+KMRR41.box_clopen : ∀ (u v w : Bool), IsClopen (KMRR41.box (KMRR41.gate u) (KMRR41.gate v) (KMRR41.gate w))
+KMRR41.back_clopen : ∀ (u v w : Bool) (r : ℕ), IsClopen (KMRR41.back (KMRR41.gate u) (KMRR41.gate v) (KMRR41.gate w) r)
+KMRR41.B : Set KMRR41.Quad
+KMRR41.C : ℕ → Set KMRR41.Quad
+KMRR41.positive_box_identity : ∀ (a : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X),
+  (KMRR41.law a μ) KMRR41.B = μ (KMRR41.gate false)
+KMRR41.no_return : ∀ (a : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X) (r : ℕ),
+  (KMRR41.law a μ) (KMRR41.B ∩ KMRR41.C r) = 0
+KMRR41.not_progressive : ∀ (a : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X),
+  0 < μ (KMRR41.gate false) → ¬KMRR41.progressive (KMRR41.law a μ)
+KMRR41.raw_counterexample_core : ∀ (b : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X),
+  KMRR41.sourceGeneric b μ →
+    0 < μ (KMRR41.gate false) →
+      KMRR41.phiGeneric (KMRR41.paint b) μ ∧
+        KMRR41.jointLimit (KMRR41.paint b) (KMRR41.law (KMRR41.paint b) μ) ∧
+          0 < (KMRR41.law (KMRR41.paint b) μ) KMRR41.B ∧
+            (∀ (r : ℕ), (KMRR41.law (KMRR41.paint b) μ) (KMRR41.B ∩ KMRR41.C r) = 0) ∧
+              ¬KMRR41.progressive (KMRR41.law (KMRR41.paint b) μ)
+@KMRR41.Windows.empirical : {Y : Type} → [inst : MeasurableSpace Y] → Finset ℕ → (ℕ → Y) → MeasureTheory.Measure Y
+@KMRR41.Windows.empirical_apply : ∀ {Y : Type} [inst : MeasurableSpace Y] (S : Finset ℕ) (u : ℕ → Y) (A : Set Y),
+  (KMRR41.Windows.empirical S u) A = (∑ n ∈ S, (MeasureTheory.Measure.dirac (u n)) A) / ↑S.card
+@KMRR41.Windows.empirical_probability : ∀ {Y : Type} [inst : MeasurableSpace Y] {S : Finset ℕ},
+  S.Nonempty → ∀ (u : ℕ → Y), MeasureTheory.IsProbabilityMeasure (KMRR41.Windows.empirical S u)
+@KMRR41.Windows.ClosedBound : {Y : Type} →
+  [TopologicalSpace Y] → [inst : MeasurableSpace Y] → (ℕ → MeasureTheory.Measure Y) → MeasureTheory.Measure Y → Prop
+@KMRR41.Windows.Same : {Y E : Type} → (Y → ℤ → E) → ℕ → Y → Y → Prop
+@KMRR41.Windows.shell : {Y E : Type} → (Y → ℤ → E) → Set Y → ℕ → Set Y
+@KMRR41.Windows.subset_shell : ∀ {Y E : Type} (obs : Y → ℤ → E) (F : Set Y) (d : ℕ), F ⊆ KMRR41.Windows.shell obs F d
+@KMRR41.Windows.shell_antitone : ∀ {Y E : Type} (obs : Y → ℤ → E) (F : Set Y), Antitone (KMRR41.Windows.shell obs F)
+@KMRR41.Windows.shell_clopen : ∀ {Y E : Type} (obs : Y → ℤ → E) [inst : TopologicalSpace Y]
+  [inst_1 : TopologicalSpace E] [DiscreteTopology E],
+  (∀ (t : ℤ), Continuous fun x => obs x t) → ∀ (F : Set Y) (d : ℕ), IsClopen (KMRR41.Windows.shell obs F d)
+@KMRR41.Windows.DetectsLimits : {Y E : Type} → (Y → ℤ → E) → [TopologicalSpace Y] → Prop
+@KMRR41.Windows.iInter_shell : ∀ {Y E : Type} (obs : Y → ℤ → E) [inst : TopologicalSpace Y],
+  KMRR41.Windows.DetectsLimits obs → ∀ {F : Set Y}, IsClosed F → ⋂ d, KMRR41.Windows.shell obs F d = F
+@KMRR41.Windows.closed_of_windows : ∀ {Y E : Type} (obs : Y → ℤ → E) [inst : TopologicalSpace Y]
+  [inst_1 : TopologicalSpace E] [DiscreteTopology E] [inst_3 : MeasurableSpace Y] [OpensMeasurableSpace Y],
+  (∀ (t : ℤ), Continuous fun x => obs x t) →
+    KMRR41.Windows.DetectsLimits obs →
+      ∀ (P : ℕ → MeasureTheory.Measure Y) (σ : MeasureTheory.Measure Y) [MeasureTheory.IsProbabilityMeasure σ],
+        (∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)) →
+          (∀ (d : ℕ) (A : Set Y),
+              IsClopen A →
+                (∀ (x y : Y), KMRR41.Windows.Same obs d x y → (x ∈ A ↔ y ∈ A)) →
+                  Filter.Tendsto (fun n => ((P n) A).toReal) Filter.atTop (nhds (σ A).toReal)) →
+            KMRR41.Windows.ClosedBound P σ
+@KMRR41.samples : {Y : Type} → [inst : MeasurableSpace Y] → (ℕ → Y) → ℕ → MeasureTheory.Measure Y
+@KMRR41.samples_probability : ∀ {Y : Type} [inst : MeasurableSpace Y] (u : ℕ → Y) (N : ℕ),
+  MeasureTheory.IsProbabilityMeasure (KMRR41.samples u N)
+@KMRR41.samples_eval : ∀ {Y : Type} [inst : MeasurableSpace Y] (u : ℕ → Y) (N : ℕ) (A : Set Y),
+  MeasurableSet A → ((KMRR41.samples u N) A).toReal = KMRR41.freq (KMRR41.phi N) u A
+@KMRR41.samples_closed : ∀ {Y E : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y]
+  [OpensMeasurableSpace Y] [inst_3 : TopologicalSpace E] [DiscreteTopology E] (obs : Y → ℤ → E),
+  (∀ (t : ℤ), Continuous fun y => obs y t) →
+    KMRR41.Windows.DetectsLimits obs →
+      ∀ (u : ℕ → Y) (σ : MeasureTheory.Measure Y) [MeasureTheory.IsProbabilityMeasure σ],
+        (∀ (d : ℕ) (A : Set Y),
+            IsClopen A →
+              (∀ (x y : Y), KMRR41.Windows.Same obs d x y → (x ∈ A ↔ y ∈ A)) →
+                Filter.Tendsto (fun N => KMRR41.freq (KMRR41.phi N) u A) Filter.atTop (nhds (σ A).toReal)) →
+          KMRR41.Windows.ClosedBound (KMRR41.samples u) σ
+KMRR41.leftShift : KMRR41.X ≃ₜ KMRR41.X
+KMRR41.orbit : KMRR41.X → ℕ → KMRR41.X
+KMRR41.orbit_eq_shift : ∀ (a : KMRR41.X), KMRR41.orbit a = KMRR41.shift a
+KMRR41.iteratedRaw : KMRR41.X → ℕ → KMRR41.Quad
+KMRR41.iteratedRaw_eq_raw : ∀ (a : KMRR41.X), KMRR41.iteratedRaw a = KMRR41.raw a
+KMRR41.four : KMRR41.Quad → ℤ → Bool × Bool × Bool × Bool
+KMRR41.four_eq : ∀ (q r : KMRR41.Quad) (s : ℤ), KMRR41.four q s = KMRR41.four r s ↔ KMRR41.agreeAt q r s
+KMRR41.four_continuous : ∀ (s : ℤ), Continuous fun q => KMRR41.four q s
+KMRR41.four_detects : KMRR41.Windows.DetectsLimits KMRR41.four
+KMRR41.joint_closed : ∀ (a : KMRR41.X) (σ : MeasureTheory.Measure KMRR41.Quad) [MeasureTheory.IsProbabilityMeasure σ],
+  KMRR41.jointLimit a σ → KMRR41.Windows.ClosedBound (KMRR41.samples (KMRR41.raw a)) σ
+KMRR41.phi_closed : ∀ (a : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X) [MeasureTheory.IsProbabilityMeasure μ],
+  KMRR41.phiGeneric a μ → KMRR41.Windows.ClosedBound (KMRR41.samples (KMRR41.shift a)) μ
+KMRR41.raw_closed_counterexample : ∀ (b : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X)
+  [MeasureTheory.IsProbabilityMeasure μ],
+  KMRR41.sourceGeneric b μ →
+    0 < μ (KMRR41.gate false) →
+      KMRR41.Windows.ClosedBound (KMRR41.samples (KMRR41.orbit (KMRR41.paint b))) μ ∧
+        KMRR41.Windows.ClosedBound (KMRR41.samples (KMRR41.iteratedRaw (KMRR41.paint b)))
+            (KMRR41.law (KMRR41.paint b) μ) ∧
+          0 < (KMRR41.law (KMRR41.paint b) μ) KMRR41.B ∧
+            (∀ (r : ℕ), (KMRR41.law (KMRR41.paint b) μ) (KMRR41.B ∩ KMRR41.C r) = 0) ∧
+              ¬KMRR41.progressive (KMRR41.law (KMRR41.paint b) μ)
+@KMRR41.Direct.D : {Y : Type} → (Y → ℝ) → ℝ → Y → ℝ
+@KMRR41.Direct.L : {Y : Type} → [inst : MeasurableSpace Y] → MeasureTheory.Measure Y → (Y → ℝ) → ENNReal
+@KMRR41.Direct.J : {Y : Type} → [inst : MeasurableSpace Y] → MeasureTheory.Measure Y → (Y → ℝ) → ℝ
+@KMRR41.Direct.signed : {Y : Type} → [inst : MeasurableSpace Y] → MeasureTheory.Measure Y → (Y → ℝ) → ℝ
+@KMRR41.Direct.J_nn : ∀ {Y : Type} [inst : MeasurableSpace Y] (ν : MeasureTheory.Measure Y) (f : Y → ℝ),
+  0 ≤ KMRR41.Direct.J ν f
+@KMRR41.Direct.L_le : ∀ {Y : Type} [inst : MeasurableSpace Y] (ν : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure ν] (f : Y → ℝ) {M : ℝ},
+  (∀ (x : Y), f x ≤ M) → KMRR41.Direct.L ν f ≤ ENNReal.ofReal M
+@KMRR41.Direct.L_finite : ∀ {Y : Type} [inst : MeasurableSpace Y] (ν : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure ν] (f : Y → ℝ) {M : ℝ}, (∀ (x : Y), f x ≤ M) → KMRR41.Direct.L ν f ≠ ⊤
+@KMRR41.Direct.of_J : ∀ {Y : Type} [inst : MeasurableSpace Y] (ν : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure ν] (f : Y → ℝ) {M : ℝ},
+  (∀ (x : Y), f x ≤ M) → ENNReal.ofReal (KMRR41.Direct.J ν f) = KMRR41.Direct.L ν f
+KMRR41.Direct.pack : ∀ (x d : ℝ), ENNReal.ofReal x ≤ ENNReal.ofReal d + ENNReal.ofReal (x - d)
+@KMRR41.Direct.charge : ∀ {Y : Type} [inst : MeasurableSpace Y] (ν : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure ν] (d : ℝ),
+  0 ≤ d →
+    ∀ {A : Set Y},
+      MeasurableSet A →
+        ∀ (g : Y → ℝ) {M : ℝ},
+          (∀ (x : Y), g x ≤ M) →
+            ∫⁻ (y : Y), A.indicator (fun x => ENNReal.ofReal d) y + ENNReal.ofReal (g y) ∂ν =
+              ENNReal.ofReal (d * (ν A).toReal + KMRR41.Direct.J ν g)
+@KMRR41.Direct.erase_one : ∀ {Y : Type} [inst : MeasurableSpace Y] (ν : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure ν] (d : ℝ),
+  0 < d →
+    ∀ (f : Y → ℝ) {M : ℝ}, (∀ (x : Y), f x ≤ M) → KMRR41.Direct.J ν f ≤ d + KMRR41.Direct.J ν (KMRR41.Direct.D f d)
+@KMRR41.Direct.slices : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y] [OpensMeasurableSpace Y]
+  (ν : MeasureTheory.Measure Y) [MeasureTheory.IsProbabilityMeasure ν] (d : ℝ),
+  0 < d →
+    ∀ (f : Y → ℝ),
+      Continuous f →
+        ∀ {M : ℝ},
+          (∀ (x : Y), f x ≤ M) →
+            KMRR41.Direct.J ν (KMRR41.Direct.D f d) ≤
+                d * (ν {x | d ≤ f x}).toReal + KMRR41.Direct.J ν (KMRR41.Direct.D (KMRR41.Direct.D f d) d) ∧
+              d * (ν {x | d ≤ f x}).toReal + KMRR41.Direct.J ν (KMRR41.Direct.D f d) ≤ KMRR41.Direct.J ν f
+@KMRR41.Direct.upper_cell : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y]
+  (P : ℕ → MeasureTheory.Measure Y) (σ : MeasureTheory.Measure Y) [MeasureTheory.IsProbabilityMeasure σ],
+  KMRR41.Windows.ClosedBound P σ →
+    ∀ (F : Set Y), IsClosed F → ∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in Filter.atTop, ((P n) F).toReal < (σ F).toReal + ε
+@KMRR41.Direct.upper_drop : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y]
+  [OpensMeasurableSpace Y] (P : ℕ → MeasureTheory.Measure Y) (σ : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure σ],
+  (∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)) →
+    KMRR41.Windows.ClosedBound P σ →
+      ∀ (d : ℝ),
+        0 < d →
+          ∀ (k : ℕ) (f : Y → ℝ),
+            Continuous f →
+              (∀ (x : Y), f x ≤ ↑k * d) →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ∀ᶠ (n : ℕ) in Filter.atTop, KMRR41.Direct.J (P n) (KMRR41.Direct.D f d) ≤ KMRR41.Direct.J σ f + ε
+@KMRR41.Direct.upper : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y] [OpensMeasurableSpace Y]
+  (P : ℕ → MeasureTheory.Measure Y) (σ : MeasureTheory.Measure Y) [MeasureTheory.IsProbabilityMeasure σ],
+  (∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)) →
+    KMRR41.Windows.ClosedBound P σ →
+      ∀ (f : Y → ℝ),
+        Continuous f →
+          ∀ {M : ℝ},
+            (∀ (x : Y), f x ≤ M) →
+              ∀ (ε : ℝ), 0 < ε → ∀ᶠ (n : ℕ) in Filter.atTop, KMRR41.Direct.J (P n) f ≤ KMRR41.Direct.J σ f + ε
+@KMRR41.Direct.J_pair : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y] [OpensMeasurableSpace Y]
+  (ν : MeasureTheory.Measure Y) [MeasureTheory.IsProbabilityMeasure ν] (f : Y → ℝ),
+  Continuous f →
+    ∀ {M : ℝ},
+      0 ≤ M →
+        (∀ (x : Y), 0 ≤ f x) → (∀ (x : Y), f x ≤ M) → (KMRR41.Direct.J ν f + KMRR41.Direct.J ν fun x => M - f x) = M
+@KMRR41.Direct.positive_test : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y]
+  [OpensMeasurableSpace Y] (P : ℕ → MeasureTheory.Measure Y) (σ : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure σ],
+  (∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)) →
+    KMRR41.Windows.ClosedBound P σ →
+      ∀ (f : Y → ℝ),
+        Continuous f →
+          ∀ {M : ℝ},
+            0 ≤ M →
+              (∀ (x : Y), 0 ≤ f x) →
+                (∀ (x : Y), f x ≤ M) →
+                  Filter.Tendsto (fun n => KMRR41.Direct.J (P n) f) Filter.atTop (nhds (KMRR41.Direct.J σ f))
+@KMRR41.Direct.integral_positive : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y]
+  [OpensMeasurableSpace Y] (P : ℕ → MeasureTheory.Measure Y) (σ : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure σ],
+  (∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)) →
+    KMRR41.Windows.ClosedBound P σ →
+      ∀ (f : Y → ℝ),
+        Continuous f →
+          ∀ {M : ℝ},
+            0 ≤ M →
+              (∀ (x : Y), 0 ≤ f x) →
+                (∀ (x : Y), f x ≤ M) →
+                  Filter.Tendsto (fun n => KMRR41.Direct.L (P n) f) Filter.atTop (nhds (KMRR41.Direct.L σ f))
+@KMRR41.Direct.any_positive_part : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y]
+  [OpensMeasurableSpace Y] (P : ℕ → MeasureTheory.Measure Y) (σ : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure σ],
+  (∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)) →
+    KMRR41.Windows.ClosedBound P σ →
+      ∀ (f : Y → ℝ),
+        Continuous f →
+          ∀ {M : ℝ},
+            (∀ (x : Y), f x ≤ M) →
+              Filter.Tendsto (fun n => KMRR41.Direct.J (P n) f) Filter.atTop (nhds (KMRR41.Direct.J σ f))
+@KMRR41.Direct.WeakTests : {Y : Type} →
+  [inst : MeasurableSpace Y] → [TopologicalSpace Y] → (ℕ → MeasureTheory.Measure Y) → MeasureTheory.Measure Y → Prop
+@KMRR41.Direct.tests_of_closed : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y]
+  [OpensMeasurableSpace Y] (P : ℕ → MeasureTheory.Measure Y) (σ : MeasureTheory.Measure Y)
+  [MeasureTheory.IsProbabilityMeasure σ],
+  (∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)) → KMRR41.Windows.ClosedBound P σ → KMRR41.Direct.WeakTests P σ
+KMRR41.Direct.raw_integral_counterexample : ∀ (b : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X)
+  [MeasureTheory.IsProbabilityMeasure μ],
+  KMRR41.sourceGeneric b μ →
+    0 < μ (KMRR41.gate false) →
+      KMRR41.Direct.WeakTests (KMRR41.samples (KMRR41.orbit (KMRR41.paint b))) μ ∧
+        KMRR41.Direct.WeakTests (KMRR41.samples (KMRR41.iteratedRaw (KMRR41.paint b))) (KMRR41.law (KMRR41.paint b) μ) ∧
+          0 < (KMRR41.law (KMRR41.paint b) μ) KMRR41.B ∧
+            (∀ (r : ℕ), (KMRR41.law (KMRR41.paint b) μ) (KMRR41.B ∩ KMRR41.C r) = 0) ∧
+              ¬KMRR41.progressive (KMRR41.law (KMRR41.paint b) μ)
+KMRR41.Direct.Prob : (Y : Type) → [MeasurableSpace Y] → Type
+KMRR41.Direct.Test : (Y : Type) → [TopologicalSpace Y] → Type
+@KMRR41.Direct.evaluate : {Y : Type} →
+  [inst : MeasurableSpace Y] → [inst_1 : TopologicalSpace Y] → KMRR41.Direct.Prob Y → KMRR41.Direct.Test Y → ℝ
+KMRR41.Direct.weakTopology : (Z : Type) →
+  [inst : MeasurableSpace Z] → [TopologicalSpace Z] → TopologicalSpace (KMRR41.Direct.Prob Z)
+@KMRR41.Direct.weak_iff : ∀ {Y : Type} [inst : MeasurableSpace Y] [inst_1 : TopologicalSpace Y]
+  (P : ℕ → KMRR41.Direct.Prob Y) (σ : KMRR41.Direct.Prob Y),
+  Filter.Tendsto P Filter.atTop (nhds σ) ↔ KMRR41.Direct.WeakTests (fun n => ↑(P n)) ↑σ
+@KMRR41.Direct.probSamples : {Y : Type} → [inst : MeasurableSpace Y] → (ℕ → Y) → ℕ → KMRR41.Direct.Prob Y
+KMRR41.Direct.raw_initial_counterexample : ∀ (b : KMRR41.X) (μ : MeasureTheory.Measure KMRR41.X)
+  [hμ : MeasureTheory.IsProbabilityMeasure μ],
+  KMRR41.sourceGeneric b μ →
+    0 < μ (KMRR41.gate false) →
+      Filter.Tendsto (KMRR41.Direct.probSamples (KMRR41.orbit (KMRR41.paint b))) Filter.atTop (nhds ⟨μ, hμ⟩) ∧
+        Filter.Tendsto (KMRR41.Direct.probSamples (KMRR41.iteratedRaw (KMRR41.paint b))) Filter.atTop
+            (nhds ⟨KMRR41.law (KMRR41.paint b) μ, ⋯⟩) ∧
+          0 < (KMRR41.law (KMRR41.paint b) μ) KMRR41.B ∧
+            (∀ (r : ℕ), (KMRR41.law (KMRR41.paint b) μ) (KMRR41.B ∩ KMRR41.C r) = 0) ∧
+              ¬KMRR41.progressive (KMRR41.law (KMRR41.paint b) μ)
+KMRR41.FixedDirac.z : KMRR41.X
+KMRR41.FixedDirac.a : KMRR41.X
+KMRR41.FixedDirac.μ : MeasureTheory.Measure KMRR41.X
+KMRR41.FixedDirac.space : CompactSpace KMRR41.X ∧
+  BorelSpace KMRR41.X ∧ TopologicalSpace.IsCompletelyMetrizableSpace KMRR41.X
+KMRR41.FixedDirac.gate_mass : KMRR41.FixedDirac.μ (KMRR41.gate false) = 1
+KMRR41.FixedDirac.fixed_source : KMRR41.sourceGeneric KMRR41.FixedDirac.z KMRR41.FixedDirac.μ
+KMRR41.FixedDirac.fixed : ∀ (r : ℕ), (⇑KMRR41.leftShift)^[r] KMRR41.FixedDirac.z = KMRR41.FixedDirac.z
+KMRR41.FixedDirac.preserves : MeasureTheory.MeasurePreserving (⇑KMRR41.leftShift) KMRR41.FixedDirac.μ
+  KMRR41.FixedDirac.μ
+KMRR41.FixedDirac.zero_one : ∀ (U : Set KMRR41.X), KMRR41.FixedDirac.μ U = 0 ∨ KMRR41.FixedDirac.μ U = 1
+@KMRR41.FixedDirac.atomic_rect : ∀ {Y : Type} [inst : MeasurableSpace Y] [MeasurableSingletonClass Y] (y : Y)
+  (S : Set Y) (U V : Set KMRR41.X),
+  (y ∈ S ↔ KMRR41.FixedDirac.z ∈ U ∧ KMRR41.FixedDirac.z ∈ V) →
+    (MeasureTheory.Measure.dirac y) S = KMRR41.FixedDirac.μ U * KMRR41.FixedDirac.μ V
+KMRR41.FixedDirac.exact_mix : ∀ (U V : Set KMRR41.X) (r : ℕ),
+  KMRR41.FixedDirac.μ (U ∩ (⇑KMRR41.leftShift)^[r] ⁻¹' V) = KMRR41.FixedDirac.μ U * KMRR41.FixedDirac.μ V
+KMRR41.FixedDirac.strong_mix : ∀ (U V : Set KMRR41.X),
+  Filter.Tendsto (fun r => KMRR41.FixedDirac.μ (U ∩ (⇑KMRR41.leftShift)^[r] ⁻¹' V)) Filter.atTop
+    (nhds (KMRR41.FixedDirac.μ U * KMRR41.FixedDirac.μ V))
+KMRR41.FixedDirac.Square : MeasureTheory.Measure (KMRR41.X × KMRR41.X) → Prop
+KMRR41.FixedDirac.square_exists : KMRR41.FixedDirac.Square
+  (MeasureTheory.Measure.dirac (KMRR41.FixedDirac.z, KMRR41.FixedDirac.z))
+KMRR41.FixedDirac.square_unique : ∀ (ρ : MeasureTheory.Measure (KMRR41.X × KMRR41.X))
+  [MeasureTheory.IsProbabilityMeasure ρ],
+  KMRR41.FixedDirac.Square ρ → ρ = MeasureTheory.Measure.dirac (KMRR41.FixedDirac.z, KMRR41.FixedDirac.z)
+KMRR41.FixedDirac.square_ergodic : ∀ (ρ : MeasureTheory.Measure (KMRR41.X × KMRR41.X))
+  [MeasureTheory.IsProbabilityMeasure ρ],
+  KMRR41.FixedDirac.Square ρ →
+    MeasureTheory.MeasurePreserving (Prod.map ⇑KMRR41.leftShift ⇑KMRR41.leftShift) ρ ρ ∧
+      ∀ (A : Set (KMRR41.X × KMRR41.X)), ρ A = 0 ∨ ρ A = 1
+KMRR41.FixedDirac.independent_square : ∃ ρ,
+  MeasureTheory.IsProbabilityMeasure ρ ∧
+    KMRR41.FixedDirac.Square ρ ∧
+      MeasureTheory.MeasurePreserving (Prod.map ⇑KMRR41.leftShift ⇑KMRR41.leftShift) ρ ρ ∧
+        ∀ (A : Set (KMRR41.X × KMRR41.X)), ρ A = 0 ∨ ρ A = 1
+KMRR41.FixedDirac.approaches : Filter.Tendsto (fun N => KMRR41.orbit KMRR41.FixedDirac.a (KMRR41.start N)) Filter.atTop
+  (nhds KMRR41.FixedDirac.z)
+KMRR41.FixedDirac.forward_full : KMRR41.FixedDirac.μ (closure (KMRR41.orbit KMRR41.FixedDirac.a '' Set.Ioi 0)) = 1
+KMRR41.FixedDirac.outside : ∃ U, IsOpen U ∧ KMRR41.FixedDirac.a ∈ U ∧ KMRR41.FixedDirac.μ U = 0
+KMRR41.FixedDirac.limit_dirac : KMRR41.law KMRR41.FixedDirac.a KMRR41.FixedDirac.μ =
+  MeasureTheory.Measure.dirac (KMRR41.FixedDirac.a, KMRR41.FixedDirac.z, KMRR41.FixedDirac.z, fun x => true)
+KMRR41.FixedDirac.explicit_k_three : CompactSpace KMRR41.X ∧
+  BorelSpace KMRR41.X ∧
+    TopologicalSpace.IsCompletelyMetrizableSpace KMRR41.X ∧
+      MeasureTheory.IsProbabilityMeasure KMRR41.FixedDirac.μ ∧
+        MeasureTheory.MeasurePreserving (⇑KMRR41.leftShift) KMRR41.FixedDirac.μ KMRR41.FixedDirac.μ ∧
+          (∀ (U : Set KMRR41.X), KMRR41.FixedDirac.μ U = 0 ∨ KMRR41.FixedDirac.μ U = 1) ∧
+            (∀ (U V : Set KMRR41.X),
+                Filter.Tendsto (fun r => KMRR41.FixedDirac.μ (U ∩ (⇑KMRR41.leftShift)^[r] ⁻¹' V)) Filter.atTop
+                  (nhds (KMRR41.FixedDirac.μ U * KMRR41.FixedDirac.μ V))) ∧
+              (∀ (N : ℕ), (KMRR41.phi N).Nonempty ∧ ∀ n ∈ KMRR41.phi N, 0 < n) ∧
+                Filter.Tendsto
+                    (fun N => ↑(Finset.image Nat.succ (KMRR41.phi N) ∩ KMRR41.phi N).card / ↑(KMRR41.phi N).card)
+                    Filter.atTop (nhds 1) ∧
+                  Filter.Tendsto (KMRR41.Direct.probSamples (KMRR41.orbit KMRR41.FixedDirac.a)) Filter.atTop
+                      (nhds ⟨KMRR41.FixedDirac.μ, ⋯⟩) ∧
+                    Filter.Tendsto (KMRR41.Direct.probSamples (KMRR41.iteratedRaw KMRR41.FixedDirac.a)) Filter.atTop
+                        (nhds ⟨KMRR41.law KMRR41.FixedDirac.a KMRR41.FixedDirac.μ, ⋯⟩) ∧
+                      (KMRR41.law KMRR41.FixedDirac.a KMRR41.FixedDirac.μ) KMRR41.B = 1 ∧
+                        (∀ (r : ℕ), (KMRR41.law KMRR41.FixedDirac.a KMRR41.FixedDirac.μ) (KMRR41.B ∩ KMRR41.C r) = 0) ∧
+                          ¬KMRR41.progressive (KMRR41.law KMRR41.FixedDirac.a KMRR41.FixedDirac.μ)
+'KMRR41.phi_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.phi_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.phi_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.overlap_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.folner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.m_pos' depends on axioms: [propext, Quot.sound]
+'KMRR41.m_succ' depends on axioms: [propext, Quot.sound]
+'KMRR41.H_succ' depends on axioms: [propext]
+'KMRR41.H_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.stage_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.internal_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.unique_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.paint_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.copy_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.zero_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.one_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.model_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.model_reads' does not depend on any axioms
+'KMRR41.law_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.phi_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.gate_clopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.shift_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.box_clopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.back_clopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.positive_box_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.not_progressive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.raw_counterexample_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Windows.empirical_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Windows.empirical_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Windows.subset_shell' does not depend on any axioms
+'KMRR41.Windows.shell_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Windows.shell_clopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Windows.iInter_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Windows.closed_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.samples_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.samples_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.samples_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.orbit_eq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.iteratedRaw_eq_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.four_eq' depends on axioms: [propext]
+'KMRR41.four_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.four_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.joint_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.phi_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.raw_closed_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.J_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.L_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.L_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.of_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.erase_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.upper_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.upper_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.J_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.integral_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.any_positive_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.tests_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.raw_integral_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.weak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.Direct.raw_initial_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.gate_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.fixed_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.atomic_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.exact_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.strong_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.square_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.square_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.square_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.independent_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.approaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.forward_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.limit_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KMRR41.FixedDirac.explicit_k_three' depends on axioms: [propext, Classical.choice, Quot.sound]

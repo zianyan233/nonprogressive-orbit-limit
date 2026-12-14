@@ -1,0 +1,35 @@
+{
+  "title": "A non-progressive arithmetic orbit limit in the binary shift",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-14",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "Must an arithmetic orbit average of a generic point have a progressive limit? No. On the two-sided binary shift, sampling at n can be generic while the coordinates at 2n and 3n converge to different fixed points. For a sequence of displaced intervals the full four-coordinate limit then has a positive clopen box with no progressive return. The paper proves this for the full-support fair Bernoulli measure, with a starting point also generic along ordinary prefixes. A second counterexample for a point mass is formalized in Lean.",
+  "verification": "Six Lean 4.33.1 modules compiled from fresh project output. A separate consumer checked 138 declarations, 87 named theorems using only standard axioms, and the full point-mass theorem signature. The 18 original probes are included in the 87. The full-support Bernoulli example is proved on paper.",
+  "aiDisclosure": "AI systems assisted substantially with the construction, mathematical writing, formalization, finite tests and review. This independent preprint has not been peer reviewed.",
+  "sourceVenue": "Inventiones mathematicae 243, 1–31 (2026)",
+  "sourceUrl": "https://doi.org/10.1007/s00222-025-01371-8",
+  "problemSources": [
+    {
+      "label": "Inventiones mathematicae 243 (2026) · Kra, Moreira, Richter and Robertson",
+      "url": "https://doi.org/10.1007/s00222-025-01371-8"
+    },
+    {
+      "label": "Published text · §4.1, p. 11, immediately after (4.1)",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00222-025-01371-8.pdf#page=11"
+    },
+    {
+      "label": "arXiv:2504.06424v3 · §4.1, p. 10",
+      "url": "https://arxiv.org/pdf/2504.06424v3#page=10"
+    }
+  ]
+}
