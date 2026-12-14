@@ -10,6 +10,7 @@
   "date": "2026-12-14",
   "status": "preprint",
   "version": "1.0.0",
+  "zenodoDoi": "10.5281/zenodo.25172825",
   "license": "MIT",
   "pdf": "paper/main.pdf",
   "tex": "paper/main.tex",
